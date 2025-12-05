@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/MainLayout.astro";
+import "../styles/global.css";
+
+const postImporters = import.meta.glob('./posts/*.md', { eager: true });
+const posts = Object.values(postImporters);
+---
+
+<Layout title="News Posts">
+  <h1>Blog</h1>
+    <div class="blog-card-content">
+        <ul>
+            <li> <a href= "posts/post-1/"> The art of storyTelling</a></li>
+            <li> <a href= "posts/post-2/"> The Evolution of Kendrick's Sound </a></li>
+            <li> <a href= "posts/post-3"> Using Music as Social Commentary </a></li>
+        </ul>
+    </div>
+</Layout>

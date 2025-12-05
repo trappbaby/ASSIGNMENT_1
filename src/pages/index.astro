@@ -1,16 +1,20 @@
 ---
-
+import MainLayout from '../layouts/MainLayout.astro';
+import "../styles/global.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout title="Home">
+  <div class = "hero" style="display: flex;align-items: center;justify-content: space-between;gap: 2rem;margin=0;padding=0;"> 
+    <div class="content" style="margin=: 0;padding:= 0;padding-left: 2rem;">
+      <h1 class="title">
+        Welcome <br> to all K-Dot
+      </h1>
+      <p class="description">
+        Exploring news, events and new music from your favorite artist, Kendrick Lamar
+      </p>
+    </div>
+    <div class="image"style="margin-bottom: 0rem;">
+      <img src="/kendrick.jpg" alt="kendrick">
+    </div>
+  </div>
+</MainLayout>
