@@ -51,7 +51,6 @@ import "../styles/global.css";
     if (addSongForm && songInput) {
       addSongForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        // songInput is confirmed to be HTMLInputElement here
         const newSong = songInput.value.trim();
         if (newSong !== "") {
           songs.push(newSong);
