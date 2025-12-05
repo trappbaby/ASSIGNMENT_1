@@ -2,18 +2,21 @@
 import Navigation from './Navigation.astro';
 ---
 
-<header style="
+<header
+  style="
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-right: 2rem;
-    padding-left: 2rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    background: rgb(183, 183, 255);
-    margin:0;
+    padding: 1.2rem 2rem;
+    background: linear-gradient(90deg, #b7b7ff, #8d8df7);
+    margin: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
   "
 >
-  <h1 style="margin:0;">all bout <br>DOT </h1>
+  <div style="display: flex; flex-direction: column; line-height: 1; margin: 0;">
+    <span style="font-size: 2rem; font-weight: 800;">all bout</span>
+    <span style="font-size: 2rem; font-weight: 800; color:#2a2a72;">DOT</span>
+  </div>
+
   <Navigation />
 </header>

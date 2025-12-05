@@ -1,0 +1,67 @@
+---
+import Layout from "../layouts/MainLayout.astro";
+import "../styles/global.css";
+---
+
+<Layout title="Playlist">
+  <div class="page-wrapper">
+    <div class="playlist-container">
+      <h1>My Playlist</h1>
+  <ul id="playlist"></ul>
+
+  <button id="shuffleBtn">Shuffle Playlist</button>
+
+  <form id="addSongForm">
+    <input type="text" id="songInput" placeholder="Add a song..." required />
+    <button type="submit">Add Song</button>
+  </form>
+
+  <script>
+    let songs = [
+      "HUMBLE.",
+      "Alright",
+      "Money Trees",
+      "The Blacker The Berry",
+      "King Kunta"
+    ];
+
+    const playlistEl = document.getElementById("playlist") as HTMLUListElement | null;
+    const shuffleBtn = document.getElementById("shuffleBtn") as HTMLButtonElement | null;
+    const addSongForm = document.getElementById("addSongForm") as HTMLFormElement | null;
+    const songInput = document.getElementById("songInput") as HTMLInputElement | null;
+
+    function displaySongs() {
+      if (!playlistEl) {
+        console.error("Playlist element not found!");
+        return;
+      }
+      playlistEl.innerHTML = "";
+      songs.forEach((song) => {
+        const li = document.createElement("li");
+        li.textContent = song;
+        playlistEl.appendChild(li);
+      });
+    }
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener("click", () => {
+        songs.sort(() => Math.random() - 0.5);
+        displaySongs();
+      });
+    }
+    if (addSongForm && songInput) {
+      addSongForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        // songInput is confirmed to be HTMLInputElement here
+        const newSong = songInput.value.trim();
+        if (newSong !== "") {
+          songs.push(newSong);
+          songInput.value = "";
+          displaySongs();
+        }
+      });
+    }
+    if (playlistEl) {
+        displaySongs();
+    }
+  </script>
+</Layout>
